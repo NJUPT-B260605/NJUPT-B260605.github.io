@@ -1,9 +1,13 @@
 # B260605 班级网站
 
-南京邮电大学人工智能学院 · 人工智能专业 B260605 班（5 班）班级网站。
+南京邮电大学人工智能学院 · 人工智能专业 B260605 班（5 班）的班级网站。
 
 - 线上地址：<https://njupt-b260605.github.io/>
 - 仓库地址：<https://github.com/NJUPT-B260605/NJUPT-B260605.github.io>
+
+## 项目简介
+
+本站是一个纯静态网站，使用 HTML、CSS 和少量原生 JavaScript 编写，不需要构建，直接由 GitHub Pages 托管。内容包含班级简介、班级公约、班级活动日历与回顾、班级相册和联系方式。
 
 ## 页面
 
@@ -12,8 +16,9 @@
 | `index.html` | 首页 |
 | `about.html` | 班级简介 |
 | `convention.html` | 班级公约 |
-| `activities.html` | 班级活动（活动日历 + 活动回顾） |
+| `activities.html` | 班级活动（活动日历、活动回顾） |
 | `gallery.html` | 班级相册 |
+| `gallery-fourth-class-meeting.html` | 相册专辑：第四次班会 |
 | `contact.html` | 联系我们 |
 
 ## 目录结构
@@ -22,36 +27,57 @@
 .
 ├── index.html / about.html / convention.html
 ├── activities.html / gallery.html / contact.html
+├── gallery-fourth-class-meeting.html
 ├── assets/
 │   ├── css/style.css       全站样式
-│   ├── data/events.js      活动数据（日历标红与活动列表共用）
-│   ├── data/holidays.js    法定节假日与调休上班数据
-│   ├── js/calendar.js      活动日历渲染
-│   └── img/                班徽、图标、相册照片（WebP）
+│   ├── data/events.js      活动数据
+│   ├── data/holidays.js    法定节假日与调休数据
+│   ├── js/calendar.js      活动日历脚本
+│   └── img/                班徽、图标、活动照片（WebP）
 └── README.md
 ```
 
 ## 本地预览
 
-在仓库目录执行：
-
 ```bash
+git clone https://github.com/NJUPT-B260605/NJUPT-B260605.github.io.git
+cd NJUPT-B260605.github.io
 python -m http.server 8899
 ```
 
-打开 <http://127.0.0.1:8899/> 即可。
+然后打开 <http://127.0.0.1:8899/>。也可以直接双击 `index.html` 在浏览器中查看。
 
-## 如何更新
+## 仓库规范
 
-- **新增活动**：在 `assets/data/events.js` 加一条记录（`date`、`title`、`href`），并在 `activities.html` 的“活动回顾”中加一个对应的 `<article class="event-card" id="...">`，让 `href` 与 `id` 对应。
-- **更新节假日**：在 `assets/data/holidays.js` 中按国务院办公厅通知增补；`rest` 为放假日与节日简称，`work` 为调休上班日。
-- **新增照片**：压缩为 WebP（长边约 1600px，去除 EXIF），放入 `assets/img/gallery/`，再在 `activities.html` / `gallery.html` 中引用。
-- **更新相册**：在 `gallery.html` 中按日期顺序添加 `<figure class="photo">`。
+### 基本约定
 
-## 参与维护
-
-- 请不要直接向 `main` 推送；请新建分支（或 fork）后提交 Pull Request。
-- `main` 分支由 `protect-main` 规则保护，PR 需要 1 个 Approve 才能合并。
+- `main` 是线上分支，受 `protect-main` 规则保护：不能直接推送、不能强推、不能删除。
+- 所有改动都必须通过 Pull Request（PR），并且至少获得 1 个 Approve 后才能合并。
+- 每个人的 PR 要由其他人审核；作者不能批准自己的 PR。
 - 合并到 `main` 后，GitHub Pages 会自动更新线上站点。
-- 本站是公开页面：不上传姓名、学号、联系方式、宿舍号等个人信息；照片须经本人同意，且不标注姓名。
-- 照片等大文件请先压缩，仓库不是网盘。
+- 网站是公开的：**不要上传姓名、学号、联系方式、宿舍号等个人信息**，也不要上传含手写留言、个人隐私的照片。
+- 图片请先压缩（WebP、长边约 1600px、去掉 EXIF 信息），不要上传原图、大文件或压缩包。
+- 一次 PR 尽量只做一件事，改动范围小、描述清楚，方便审核。
+
+### 协作流程
+
+1. **新建分支**：有仓库写权限的同学可以直接 `git switch -c <分支名>`；没有写权限的同学先 Fork 仓库，在自己的副本里操作。
+2. **修改内容**：只改与本次任务相关的文件，不要顺带改其他页面。
+3. **本地预览**：运行 `python -m http.server 8899`，在浏览器里检查桌面端和手机窄屏效果。
+4. **提交并推送**：提交信息写清楚做了什么，然后推送分支。
+5. **创建 PR**：在 GitHub 上创建 Pull Request，标题简洁，说明里写清楚改了什么、怎么验证的。
+6. **等待审核**：审核人会在 PR 里提出修改意见，修改后继续推送即可。
+7. **合并**：获得 Approve 后由维护者合并，合并后可以删除该分支。
+
+### PR 检查清单
+
+- [ ] 改动只包含本次 PR 需要的内容
+- [ ] 已本地预览，桌面端与手机窄屏显示正常
+- [ ] 新增链接可以打开，没有失效的图片路径
+- [ ] 不包含姓名、学号、联系方式、宿舍号等隐私信息
+- [ ] 新照片已压缩为 WebP（长边约 1600px）并去掉 EXIF
+- [ ] PR 标题和说明能让人看懂
+
+## 维护
+
+本站由 B260605 班委会（网站负责人）维护。发现问题可以通过 Issue 反馈，或直接联系班委。
